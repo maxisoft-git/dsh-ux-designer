@@ -10,8 +10,8 @@ UX/UI designer 是一个 DeepSeek Harness 插件包，包含一个 agent 预设�
 
 | 行 | 作用 |
 | --- | --- |
-| agent 预设 `ux` — `UX/UI дизайнер`，order 1.6 | 会话模式：审计已有界面并设计新界面。设计师人格加上 DSH 的文件、搜索、任务、todo、询问用户、`present` 与网络工具，macOS/Linux 上的 `bash` 或 Windows 上的 `pwsh`，技能工具，压缩，以及 Design Studio 的行。 |
-| `subagent_ux` | 一行 `@deepseek-ai/dsh-tool-subagent`，配置 `agentPreset: ux`：在任意模式下启动该预设的子代理。`agent_preset` 也接受 `design`。 |
+| agent 预设 `ux` — `UX/UI дизайнер`，order 1.6 | 会话模式：审计已有界面并设计新界面。设计师人格加上 DSH 的文件、搜索、任务、todo、询问用户、`present` 与网络工具，技能工具，压缩，以及 Design Studio 的行。 |
+| `subagent_ux` | 一行 `@deepseek-ai/dsh-tool-subagent`，配置 `agentPreset: ux`：在任意模式下启动该预设的子代理。`agent_preset` 接受 `ux`。 |
 | Loader 行 `preset-ux`、`tool-subagent-ux` | `cordis.patch.yml` 中插入的两行。没有 Host 入口，没有 `dsh.client`，没有侧边栏行或页面。 |
 
 ## 安装
@@ -54,7 +54,7 @@ DSH 0.2.2-rc.1 或更新版本。
 
 - 预设启用了 `@deepseek-ai/dsh-tool-web`，并设置 `fetch: true`。当模型在该预设下搜索或抓取页面时，DSH 会把查询发给配置的搜索提供方并请求该 URL——这是 DSH 自带的网络工具，由该预设启用。从预设中删掉 `tool-web` 行即可把它从设计师身上移除。
 - `dsh-design-studio/tool` 和 `dsh-design-studio/skill` 在本地界面里渲染预览，并用本地无头浏览器测量页面；该插件包自身记录了它的数据流。
-- 文件、搜索、任务和 shell 工具（`bash`，Windows 上为 `pwsh`）在这台机器上、在 agent 工作的会话目录内生效。
+- 文件、搜索和任务工具在这台机器上、在 agent 工作的会话目录内生效。
 - 插件包不写文件、不保留缓存，也没有遥测。
 
 要整体关闭，在 **Plugins** 中停用该插件包：预设和 `subagent_ux` 会随这些行一起消失。
@@ -63,7 +63,7 @@ DSH 0.2.2-rc.1 或更新版本。
 
 [SECURITY.md](SECURITY.md) 说明如何报告漏洞、支持哪些版本以及处理流程。这个插件的专项报告——它读取什么、什么离开机器、使用哪些服务和路径——在 [SECURITY-AUDIT.md](SECURITY-AUDIT.md)。
 
-预设以 DSH 进程的权限运行，因此它的工具可以读写文件并在会话里执行 shell 命令。请通过 GitHub Security Advisories 私下报告：<https://github.com/maxisoft-git/dsh-ux-designer/security/advisories/new>。请不要为漏洞开公开 issue。
+预设以 DSH 进程的权限运行，因此它的工具可以在会话里读写文件；它不含 shell 工具。请通过 GitHub Security Advisories 私下报告：<https://github.com/maxisoft-git/dsh-ux-designer/security/advisories/new>。请不要为漏洞开公开 issue。
 
 ## 要求
 
@@ -71,7 +71,6 @@ DSH 0.2.2-rc.1 或更新版本。
 - Node.js 22.19.0 或更新版本（`engines.node`）；插件包本身不含 JavaScript runtime 代码。
 - 同一配置档案里安装了 `dsh-design-studio` 插件包：预设包含它的 `dsh-design-studio/tool` 与 `dsh-design-studio/skill` 行，提供 `preview_page`、`check_design`、`look_design`、`compare_design`、`handoff_design` 以及 `ui-design` 技能。
 - 人格列出的技能存在于配置档案的技能目录中：`ux-heuristics`、`accessibility`、`refactoring-ui`、`ui-ux-pro-max`、`design-taste-frontend`、`ui-design`。
-- 操作系统：预设会在 macOS 和 Linux 上启用 `bash`，在 Windows 上启用 `pwsh`。
 
 ## 开发
 

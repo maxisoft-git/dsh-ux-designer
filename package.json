@@ -1,7 +1,7 @@
 {
   "name": "dsh-ux-designer",
   "version": "1.0.0",
-  "description": "UX/UI designer agent preset for DeepSeek Harness plus the subagent_ux delegation tool: designs an interface as design tokens, component specs and a style guide.",
+  "description": "UX/UI designer agent preset for DeepSeek Harness plus the subagent_ux delegation tool: audits an interface and builds a chosen design direction as HTML/CSS from design tokens.",
   "type": "module",
   "license": "MIT",
   "author": {

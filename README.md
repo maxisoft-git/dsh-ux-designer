@@ -10,8 +10,8 @@ UX/UI designer is a DeepSeek Harness bundle with one agent preset and one delega
 
 | Row | Effect |
 | --- | --- |
-| Agent preset `ux` — `UX/UI дизайнер`, order 1.6 | A session preset that audits an existing interface and designs a new one: the designer persona plus DSH's filesystem, search, jobs, todo, ask-user, present and web tools, `bash` on macOS/Linux or `pwsh` on Windows, the skill tools, compaction, and the Design Studio rows. |
-| `subagent_ux` | A `@deepseek-ai/dsh-tool-subagent` row with `agentPreset: ux`; it starts a child agent on the preset from any mode. `agent_preset` also accepts `design`. |
+| Agent preset `ux` — `UX/UI дизайнер`, order 1.6 | A session preset that audits an existing interface and designs a new one: the designer persona plus DSH's filesystem, search, jobs, todo, ask-user, present and web tools, the skill tools, compaction, and the Design Studio rows. |
+| `subagent_ux` | A `@deepseek-ai/dsh-tool-subagent` row with `agentPreset: ux`; it starts a child agent on the preset from any mode. `agent_preset` accepts `ux`. |
 | Loader rows `preset-ux`, `tool-subagent-ux` | Two inserted rows in `cordis.patch.yml`. No Host entry, no `dsh.client`, no sidebar row or page. |
 
 ## Install
@@ -54,7 +54,7 @@ The bundle has no runtime code: it starts no request and stores nothing by itsel
 
 - `@deepseek-ai/dsh-tool-web` is enabled in the preset with `fetch: true`. When the model searches or fetches a page on this preset, DSH sends the query to its configured search provider and requests the URL — it is DSH's own web tool, enabled by the preset. Removing the `tool-web` row from the preset takes it out of the designer.
 - `dsh-design-studio/tool` and `dsh-design-studio/skill` render the preview in the local GUI and measure pages with a local headless browser; that bundle documents its own data flow.
-- The filesystem, search, jobs and shell tools (`bash`, or `pwsh` on Windows) act on this machine, inside the session the agent works in.
+- The filesystem, search and jobs tools act on this machine, inside the session the agent works in.
 - The bundle writes no files, keeps no cache and has no telemetry.
 
 To switch the whole bundle off, disable it in **Plugins**: the preset and `subagent_ux` disappear with the rows.
@@ -63,7 +63,7 @@ To switch the whole bundle off, disable it in **Plugins**: the preset and `subag
 
 [SECURITY.md](SECURITY.md) covers how to report a vulnerability, the supported versions and the process. The per-plugin report — what it reads, what leaves the machine, which services and paths it uses — is in [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
 
-The preset runs with the permissions of the DSH process, so its tools can read and write files and run shell commands in the session. Report privately through GitHub Security Advisories at <https://github.com/maxisoft-git/dsh-ux-designer/security/advisories/new>; please do not open a public issue for a vulnerability.
+The preset runs with the permissions of the DSH process, so its tools can read and write files in the session. It has no shell tools. Report privately through GitHub Security Advisories at <https://github.com/maxisoft-git/dsh-ux-designer/security/advisories/new>; please do not open a public issue for a vulnerability.
 
 ## Requirements
 
@@ -71,7 +71,6 @@ The preset runs with the permissions of the DSH process, so its tools can read a
 - Node.js 22.19.0 or newer (`engines.node`); the bundle itself ships no JavaScript runtime code.
 - The `dsh-design-studio` bundle installed in the same profile: the preset includes its rows `dsh-design-studio/tool` and `dsh-design-studio/skill`, which provide `preview_page`, `check_design`, `look_design`, `compare_design`, `handoff_design` and the `ui-design` skill.
 - The skills the persona names in the profile's skill catalog: `ux-heuristics`, `accessibility`, `refactoring-ui`, `ui-ux-pro-max`, `design-taste-frontend`, `ui-design`.
-- OS: the preset enables `bash` on macOS and Linux and `pwsh` on Windows.
 
 ## Development
 
